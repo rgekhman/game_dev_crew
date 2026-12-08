@@ -1,0 +1,19 @@
+write_dialogue_task:
+  description: >
+    Write a short dialogue scene between {character_a} and {character_b}
+    about {topic}, consistent with established lore. Query the lore
+    knowledge base for any facts you need before writing.
+  expected_output: >
+    A dialogue scene (6-10 lines) in each character's established voice.
+  agent: narrative_writer
+
+qa_review_task:
+  description: >
+    Review the dialogue scene for lore contradictions. Cross-check every
+    factual claim against the knowledge base.
+  expected_output: >
+    Either the single word "APPROVED", or a list of specific
+    contradictions, each with the conflicting lore source cited.
+  agent: consistency_qa
+  context:
+    - write_dialogue_task
